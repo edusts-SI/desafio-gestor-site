@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio: Carreira de Gestor</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Teko:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* CSS para o Design do Site */
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #f5f5f5;
+            --accent-color: #ffab40;
+            --success-color: #2e7d32;
+            --warning-color: #c62828;
+            --text-color: #212121;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-family: 'Teko', sans-serif;
+            font-size: 4rem;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .levels-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .level-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .level-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .level-card h2 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2.5rem;
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+
+        .level-card p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background-color: #ffc273;
+        }
+
+        /* Modal do Desafio */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: auto;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            animation: slide-down 0.5s ease-out;
+        }
+
+        @keyframes slide-down {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-btn:hover { color: #333; }
+
+        #challenge-scenario h3 {
+            font-family: 'Teko', sans-serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        #challenge-plan {
+            width: calc(100% - 20px);
+            min-height: 200px;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            padding: 10px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: vertical;
+        }
+        
+        #evaluation-result {
+            margin-top: 2rem;
+            border-top: 1px solid #eee;
+            padding-top: 1.5rem;
+            text-align: left;
+        }
+        
+        /* Estilo do Loading */
+        .loader {
+            border: 8px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 8px solid var(--accent-color);
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Desafio: Carreira de Gestor</h1>
+        <p>Teste suas habilidades de administração em três cenários de negócios realistas.</p>
+    </header>
+
+    <main>
+        <div class="levels-container">
+            <div class="level-card" data-level="1">
+                <h2>Nível 1: Do Zero</h2>
+                <p>Você tem uma ideia inovadora e um capital inicial. Crie sua empresa do zero e a leve ao sucesso.</p>
+                <button class="btn">Iniciar Desafio</button>
+            </div>
+            <div class="level-card" data-level="2">
+                <h2 style="color: var(--warning-color);">Nível 2: A Virada</h2>
+                <p>Assuma uma empresa tradicional à beira da falência. Sua missão é reestruturar, inovar e salvá-la do colapso.</p>
+                <button class="btn">Iniciar Desafio</button>
+            </div>
+            <div class="level-card" data-level="3">
+                <h2 style="color: var(--success-color);">Nível 3: A Expansão</h2>
+                <p>Sua empresa é estável, mas estagnou. Crie um plano para aumentar drasticamente a produtividade e o lucro.</p>
+                <button class="btn">Iniciar Desafio</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="challengeModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="challenge-scenario">
+                </div>
+            <hr>
+            <label for="challenge-plan"><strong>Seu Plano de Ação:</strong> (Seja detalhado e justifique suas decisões)</label>
+            <textarea id="challenge-plan" placeholder="Descreva aqui suas principais decisões estratégicas, financeiras e operacionais..."></textarea>
+            <button class="btn" id="submit-plan">Enviar para Análise da IA</button>
+            <div id="evaluation-result">
+                 </div>
+        </div>
+    </div>
+
+    <script>
+        // Selecionando os elementos do HTML que usaremos
+        const levelCards = document.querySelectorAll('.level-card');
+        const modal = document.getElementById('challengeModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const scenarioDiv = document.getElementById('challenge-scenario');
+        const planTextarea = document.getElementById('challenge-plan');
+        const submitBtn = document.getElementById('submit-plan');
+        const resultDiv = document.getElementById('evaluation-result');
+
+        // Objeto com as informações de cada cenário
+        const scenarios = {
+            '1': {
+                title: 'Nível 1: A Empresa do Zero',
+                description: '<h3>Cenário: Café Conecta</h3><p>Você tem uma ideia: um clube de assinatura de cafés especiais com foco em sustentabilidade. Seu capital inicial é de R$ 50.000. Seus desafios são: conquistar seus primeiros 500 assinantes em 6 meses, definir sua cadeia de fornecedores e alocar seu orçamento de forma inteligente. Qual é o seu plano?</p>',
+                fullText: 'Nível 1: A Empresa do Zero. Cenário: Café Conecta. Você tem uma ideia: um clube de assinatura de cafés especiais com foco em sustentabilidade. Seu capital inicial é de R$ 50.000. Seus desafios são: conquistar seus primeiros 500 assinantes em 6 meses, definir sua cadeia de fornecedores e alocar seu orçamento de forma inteligente. Qual é o seu plano?'
+            },
+            '2': {
+                title: 'Nível 2: A Beira da Falência',
+                description: '<h3>Cenário: TecnoVarejo</h3><p>Você é o(a) novo(a) CEO da TecnoVarejo, uma rede de lojas de eletrônicos com 20 anos de mercado, mas que está perdendo R$ 100.000 por mês para concorrentes online. A dívida é alta e a moral da equipe está baixa. Você precisa apresentar um plano de reestruturação radical para estancar a perda e mostrar um caminho para a lucratividade em 12 meses. O que você fará?</p>',
+                fullText: 'Nível 2: A Beira da Falência. Cenário: TecnoVarejo. Você é o(a) novo(a) CEO da TecnoVarejo, uma rede de lojas de eletrônicos com 20 anos de mercado, mas que está perdendo R$ 100.000 por mês para concorrentes online. A dívida é alta e a moral da equipe está baixa. Você precisa apresentar um plano de reestruturação radical para estancar a perda e mostrar um caminho para a lucratividade em 12 meses. O que você fará?'
+            },
+            '3': {
+                title: 'Nível 3: O Salto para o Futuro',
+                description: '<h3>Cenário: LogiMax</h3><p>Você gerencia a LogiMax, uma empresa de logística lucrativa e respeitada, mas cujas margens de lucro estão diminuindo devido ao aumento dos custos e à concorrência. A tecnologia da empresa está ultrapassada e os processos são os mesmos há 10 anos. Crie um plano para investir em inovação e gestão de pessoas para aumentar a margem de lucro em 15% em 2 anos.</p>',
+                fullText: 'Nível 3: O Salto para o Futuro. Cenário: LogiMax. Você gerencia a LogiMax, uma empresa de logística lucrativa e respeitada, mas cujas margens de lucro estão diminuindo devido ao aumento dos custos e à concorrência. A tecnologia da empresa está ultrapassada e os processos são os mesmos há 10 anos. Crie um plano para investir em inovação e gestão de pessoas para aumentar a margem de lucro em 15% em 2 anos.'
+            }
+        };
+        
+        let currentLevel = null;
+
+        // Adiciona o evento de clique em cada card para abrir o desafio
+        levelCards.forEach(card => {
+            card.addEventListener('click', () => {
+                currentLevel = card.dataset.level;
+                scenarioDiv.innerHTML = scenarios[currentLevel].description;
+                planTextarea.value = '';
+                resultDiv.innerHTML = '';
+                modal.style.display = 'flex';
+            });
+        });
+        
+        // Funções para fechar a janela do desafio
+        closeBtn.onclick = () => { modal.style.display = 'none'; }
+        window.onclick = (event) => { if (event.target == modal) { modal.style.display = 'none'; } }
+
+        // Evento de clique no botão para enviar o plano para a IA
+        submitBtn.addEventListener('click', async () => {
+            const userPlan = planTextarea.value;
+            if (userPlan.trim().length < 50) {
+                alert('Por favor, detalhe mais seu plano de ação (mínimo de 50 caracteres).');
+                return;
+            }
+
+            resultDiv.innerHTML = '<h3><center>Analisando seu plano com a IA...</center></h3><div class="loader"></div>';
+
+            try {
+                // Esta função chama o nosso intermediário (backend) de forma segura
+                const response = await fetch('/.netlify/functions/analisarPlano', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        scenario: scenarios[currentLevel].fullText,
+                        userPlan: userPlan
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Erro na comunicação com o servidor: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                
+                // Exibe o resultado que veio da IA diretamente no site
+                resultDiv.innerHTML = data.result;
+
+            } catch (error) {
+                console.error('Erro:', error);
+                resultDiv.innerHTML = '<p style="color: red;">Desculpe, não foi possível obter a análise da IA no momento. Verifique sua conexão ou tente novamente mais tarde.</p>';
+            }
+        });
+    </script>
+
+</body>
+</html>
